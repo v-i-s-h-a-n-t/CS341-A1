@@ -1,7 +1,9 @@
 package fj.usp.cs341.sectiona;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +16,7 @@ class EmployeeTest {
     void scoreOf100IsOutstanding() {
         Employee e = new Employee("John", 100);
         assertEquals("Outstanding", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -22,7 +24,7 @@ class EmployeeTest {
     void scoreOf85IsOutstanding() {
         Employee e = new Employee("John", 85);
         assertEquals("Outstanding", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -30,7 +32,7 @@ class EmployeeTest {
     void scoreOf84IsExceedsExpectations() {
         Employee e = new Employee("John", 84);
         assertEquals("Exceeds Expectations", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -38,7 +40,7 @@ class EmployeeTest {
     void scoreOf70IsExceedsExpectations() {
         Employee e = new Employee("John", 70);
         assertEquals("Exceeds Expectations", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -46,7 +48,7 @@ class EmployeeTest {
     void scoreOf69IsMeetsExpectations() {
         Employee e = new Employee("John", 69);
         assertEquals("Meets Expectations", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -54,7 +56,7 @@ class EmployeeTest {
     void scoreOf50IsMeetsExpectations() {
         Employee e = new Employee("John", 50);
         assertEquals("Meets Expectations", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -62,7 +64,7 @@ class EmployeeTest {
     void scoreOf0IsNeedsImprovement() {
         Employee e = new Employee("John", 0);
         assertEquals("Needs Improvement", e.getRating());
-        assertEquals(false, e.isBonusEligible());
+        assertFalse(e.isBonusEligible());
     }
 
     @Test
@@ -70,7 +72,7 @@ class EmployeeTest {
     void scoreOf49IsNeedsImprovement() {
         Employee e = new Employee("John", 49);
         assertEquals("Needs Improvement", e.getRating());
-        assertEquals(false, e.isBonusEligible());
+        assertFalse(e.isBonusEligible());
     }
 
     //Bonus eligibility positive tests  
@@ -79,21 +81,21 @@ class EmployeeTest {
     @DisplayName("Score of 100 is bonus eligible")
     void scoreOf100IsBonusEligible() {
         Employee e = new Employee("John", 100);
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
     @DisplayName("Score of 50 is bonus eligible")
     void scoreOf50IsBonusEligible() {
         Employee e = new Employee("John", 50);
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
     @DisplayName("Score of 49 is not bonus eligible")
     void scoreOf49IsNotBonusEligible() {
         Employee e = new Employee("John", 49);
-        assertEquals(false, e.isBonusEligible());
+        assertFalse(e.isBonusEligible());
     }
 
     //Boundary Value Analysis tests
@@ -132,7 +134,7 @@ class EmployeeTest {
     void epScoreOf25IsNeedsImprovement() {
         Employee e = new Employee("John", 25);
         assertEquals("Needs Improvement", e.getRating());
-        assertEquals(false, e.isBonusEligible());
+        assertFalse(e.isBonusEligible());
     }
 
     @Test
@@ -140,7 +142,7 @@ class EmployeeTest {
     void epScoreOf60IsMeetsExpectations() {
         Employee e = new Employee("John", 60);
         assertEquals("Meets Expectations", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -148,7 +150,7 @@ class EmployeeTest {
     void epScoreOf75IsExceedsExpectations() {
         Employee e = new Employee("John", 75);
         assertEquals("Exceeds Expectations", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     @Test
@@ -156,7 +158,7 @@ class EmployeeTest {
     void epScoreOf90IsOutstanding() {
         Employee e = new Employee("John", 90);
         assertEquals("Outstanding", e.getRating());
-        assertEquals(true, e.isBonusEligible());
+        assertTrue(e.isBonusEligible());
     }
 
     //Negative tests for invalid input
