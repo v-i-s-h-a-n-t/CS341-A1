@@ -165,66 +165,66 @@ class EmployeeTest {
 
     @Test
     @DisplayName("Null name throws IllegalArgumentException")
-    void nameNullThrowsIllegalArgumentException() {
+    void nullName() {
         assertThrows(IllegalArgumentException.class, () -> new Employee(null, 50));
     }
 
     @Test
     @DisplayName("Empty name throws IllegalArgumentException")
-    void nameEmptyThrowsIllegalArgumentException() {
+    void emptyName() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("", 50));
     }
 
     @Test
-    @DisplayName("Whitespace-only name throws IllegalArgumentException")
-    void nameWhitespaceThrowsIllegalArgumentException() {
+    @DisplayName("Whitespace only name throws IllegalArgumentException")
+    void whitespaceName() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("   ", 50));
     }
 
     @Test
     @DisplayName("Score of -1 throws IllegalArgumentException")
-    void scoreNegativeThrowsIllegalArgumentException() {
+    void negativeScore() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("John", -1));
     }
 
     @Test
     @DisplayName("Score of 101 throws IllegalArgumentException")
-    void scoreAbove100ThrowsIllegalArgumentException() {
+    void scoreAbove100() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("John", 101));
     }
 
     @Test
     @DisplayName("Score of -100 throws IllegalArgumentException")
-    void scoreNegative100ThrowsIllegalArgumentException() {
+    void scoreNegative100() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("John", -100));
     }
 
     //Utility method tests
 
     @Test
-    @DisplayName("getName returns employee name")
-    void getNameReturnsEmployeeName() {
+    @DisplayName("getName returns an employee name")
+    void getName() {
         Employee e = new Employee("Alice", 80);
         assertEquals("Alice", e.getName());
     }
 
     @Test
     @DisplayName("getScore returns employee score")
-    void getScoreReturnsEmployeeScore() {
+    void getScore() {
         Employee e = new Employee("Bob", 75);
         assertEquals(75, e.getScore());
     }
 
     @Test
-    @DisplayName("getSummary returns formatted string")
-    void getSummaryReturnsFormattedString() {
+    @DisplayName("getSummary returns a formatted string")
+    void getSummary() {
         Employee e = new Employee("Carol", 95);
         assertEquals("Carol - Outstanding - Bonus Eligible", e.getSummary());
     }
 
     @Test
-    @DisplayName("getSummary with non-bonus eligible score")
-    void getSummaryScoreBelow50() {
+    @DisplayName("getSummary with a non bonus eligible score")
+    void getSummaryWithNonBonusEligibleScore() {
         Employee e = new Employee("Dave", 40);
         assertEquals("Dave - Needs Improvement - Not Bonus Eligible", e.getSummary());
     }
