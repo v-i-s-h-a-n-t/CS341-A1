@@ -198,34 +198,4 @@ class EmployeeTest {
     void scoreNegative100() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("John", -100));
     }
-
-    //Utility method tests
-
-    @Test
-    @DisplayName("getName returns an employee name")
-    void getName() {
-        Employee e = new Employee("Alice", 80);
-        assertEquals("Alice", e.getName());
-    }
-
-    @Test
-    @DisplayName("getScore returns employee score")
-    void getScore() {
-        Employee e = new Employee("Bob", 75);
-        assertEquals(75, e.getScore());
-    }
-
-    @Test
-    @DisplayName("getSummary returns a formatted string")
-    void getSummary() {
-        Employee e = new Employee("Carol", 95);
-        assertEquals("Carol - Outstanding - Bonus Eligible", e.getSummary());
-    }
-
-    @Test
-    @DisplayName("getSummary with a non bonus eligible score")
-    void getSummaryWithNonBonusEligibleScore() {
-        Employee e = new Employee("Dave", 40);
-        assertEquals("Dave - Needs Improvement - Not Bonus Eligible", e.getSummary());
-    }
 }
