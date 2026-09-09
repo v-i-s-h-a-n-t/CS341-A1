@@ -199,4 +199,34 @@ class EmployeeTest {
     void scoreAbove100() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("Vishant", 101));
     }
+
+    //Accessor and summary tests
+
+    @Test
+    @DisplayName("getName method returns the trimmed name")
+    void getName() {
+        Employee e = new Employee("  Vishant  ", 80);
+        assertEquals("Vishant", e.getName());
+    }
+
+    @Test
+    @DisplayName("getScore method returns score")
+    void getScore() {
+        Employee e = new Employee("Anav", 80);
+        assertEquals(80, e.getScore());
+    }
+
+    @Test
+    @DisplayName("getSummary method for a bonus eligible employee")
+    void geBonusEligibleSummary() {
+        Employee e = new Employee("Vishant", 80);
+        assertEquals("Vishant - Exceeds Expectations - Bonus Eligible", e.getSummary());
+    }
+
+    @Test
+    @DisplayName("getSummary method for a non bonus eligible employee")
+    void getNotBonusEligibleSummary() {
+        Employee e = new Employee("Anav", 49);
+        assertEquals("Anav - Needs Improvement - Not Bonus Eligible", e.getSummary());
+    }
 }
