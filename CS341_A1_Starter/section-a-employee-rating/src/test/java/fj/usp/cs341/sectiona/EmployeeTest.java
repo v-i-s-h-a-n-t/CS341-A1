@@ -60,17 +60,17 @@ class EmployeeTest {
     }
 
     @Test
-    @DisplayName("Score of 0 is rated Needs Improvement")
-    void scoreOf0IsNeedsImprovement() {
-        Employee e = new Employee("John", 0);
+    @DisplayName("Score of 49 is rated Needs Improvement")
+    void scoreOf49IsNeedsImprovement() {
+        Employee e = new Employee("John", 49);
         assertEquals("Needs Improvement", e.getRating());
         assertFalse(e.isBonusEligible());
     }
 
     @Test
-    @DisplayName("Score of 49 is rated Needs Improvement")
-    void scoreOf49IsNeedsImprovement() {
-        Employee e = new Employee("John", 49);
+    @DisplayName("Score of 0 is rated Needs Improvement")
+    void scoreOf0IsNeedsImprovement() {
+        Employee e = new Employee("John", 0);
         assertEquals("Needs Improvement", e.getRating());
         assertFalse(e.isBonusEligible());
     }
@@ -101,6 +101,15 @@ class EmployeeTest {
     //Boundary Value Analysis tests
 
     @Test
+    @DisplayName("BVA score of 100 is Outstanding (Valid), 101 is an invalid score")
+    void bvaScoreAtUpperMostBoundary() {
+        Employee above = new Employee("John", 100);
+        assertEquals("Outstanding", above.getRating());
+        assertTrue(above.isBonusEligible());
+        assertThrows(IllegalArgumentException.class, () -> new Employee("John", 101));
+    }
+
+    @Test
     @DisplayName("BVA score of 84 is Exceeds Expectations, 85 is Outstanding")
     void bvaScoreOf85IsOutstanding() {
         Employee above = new Employee("John", 85);
@@ -127,38 +136,59 @@ class EmployeeTest {
         assertEquals("Needs Improvement", below.getRating());
     }
 
+    @Test
+    @DisplayName("BVA score of 0 is Needs Improvement (Valid), -1 is an invalid score")
+    void bvaScoreAtLowerMostBoundary() {
+        Employee below = new Employee("John", 0);
+        assertEquals("Needs Improvement", below.getRating());
+        assertFalse(below.isBonusEligible());
+        assertThrows(IllegalArgumentException.class, () -> new Employee("John", -1));
+    }
+
     //Equivalence Partitioning tests
 
     @Test
-    @DisplayName("EP score of 25 is valid representative of Needs Improvement partition")
-    void epScoreOf25IsNeedsImprovement() {
-        Employee e = new Employee("John", 25);
-        assertEquals("Needs Improvement", e.getRating());
-        assertFalse(e.isBonusEligible());
-    }
-
-    @Test
-    @DisplayName("EP score of 60 is valid representative of Meets Expectations partition")
-    void epScoreOf60IsMeetsExpectations() {
-        Employee e = new Employee("John", 60);
-        assertEquals("Meets Expectations", e.getRating());
+    @DisplayName("EP score of 92 is a valid representative of the Outstanding partition")
+    void epScoreOf92IsOutstanding() {
+        Employee e = new Employee("John", 92);
+        assertEquals("Outstanding", e.getRating());
         assertTrue(e.isBonusEligible());
     }
 
     @Test
-    @DisplayName("EP score of 75 is valid representative of Exceeds Expectations partition")
-    void epScoreOf75IsExceedsExpectations() {
-        Employee e = new Employee("John", 75);
+    @DisplayName("EP score of 80 is a valid representative of the Exceeds Expectations partition")
+    void epScoreOf80IsExceedsExpectations() {
+        Employee e = new Employee("John", 80);
         assertEquals("Exceeds Expectations", e.getRating());
         assertTrue(e.isBonusEligible());
     }
 
     @Test
-    @DisplayName("EP score of 90 is valid representative of Outstanding partition")
-    void epScoreOf90IsOutstanding() {
-        Employee e = new Employee("John", 90);
-        assertEquals("Outstanding", e.getRating());
+    @DisplayName("EP score of 55 is a valid representative of the Meets Expectations partition")
+    void epScoreOf55IsMeetsExpectations() {
+        Employee e = new Employee("John", 55);
+        assertEquals("Meets Expectations", e.getRating());
         assertTrue(e.isBonusEligible());
+    }
+
+    @Test
+    @DisplayName("EP score of 30 is a valid representative of the Needs Improvement partition")
+    void epScoreOf30IsNeedsImprovement() {
+        Employee e = new Employee("John", 30);
+        assertEquals("Needs Improvement", e.getRating());
+        assertFalse(e.isBonusEligible());
+    }
+
+    @Test
+    @DisplayName("EP score of -1 is an invalid representative of lower most boundary")
+    void invalidEpScoreOfLowerMostBoundary() {
+        assertThrows(IllegalArgumentException.class, () -> new Employee("John", -1));
+    }
+
+    @Test
+    @DisplayName("EP score of 101 is an invalid representative of upper most boundary")
+    void invalidEpScoreOfUpperMostBoundary() {
+        assertThrows(IllegalArgumentException.class, () -> new Employee("John", 101));
     }
 
     //Negative tests for invalid input
@@ -182,13 +212,13 @@ class EmployeeTest {
     }
 
     @Test
-    @DisplayName("Score of -1 throws IllegalArgumentException")
+    @DisplayName("Score less than 0 throws IllegalArgumentException")
     void negativeScore() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("John", -1));
     }
 
     @Test
-    @DisplayName("Score of 101 throws IllegalArgumentException")
+    @DisplayName("Score greater than 100 throws IllegalArgumentException")
     void scoreAbove100() {
         assertThrows(IllegalArgumentException.class, () -> new Employee("John", 101));
     }
