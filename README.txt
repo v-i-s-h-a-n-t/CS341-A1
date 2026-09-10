@@ -43,7 +43,7 @@ TEAM - GROUP 4
   Vishant Kumar - S11230430
 
 CONTRIBUTIONS
-  Vishant Kumar (S11230430) - Part A (Employee rating):
+  Vishant Kumar (S11230430) - Part A (Employee rating) - 100%:
     - Designed the Section A test plan and automated the
       EmployeeTest suite (positive cases, BVA, EP, invalid input).
     - Added and configured the JaCoCo plugin for Section A and
@@ -51,7 +51,7 @@ CONTRIBUTIONS
     - Ran the Section A suite green and handled the Part A
       submission artifacts.
 
-  Anav Chand (S11221203) - Part B (Car park overstay charge):
+  Anav Chand (S11221203) - Part B (Car park overstay charge) - 100%:
     - Designed the Section B Unit Test Plan cases (TC-01 to TC-35,
       BVA and EP partitions with expected values from the spec).
     - Automated the suite in CalcOverstayChargeTest.java, including
