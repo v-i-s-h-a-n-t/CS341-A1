@@ -1,1 +1,33 @@
-*.DS_Store
+# Maven build output (regenerate with: mvn clean verify)
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# JaCoCo / test reports (regenerable; keep copies elsewhere if needed for submission)
+*.exec
+jacoco.xml
+jacoco.csv
+
+# macOS Finder
+.DS_Store
+**/.DS_Store
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.settings/
+.classpath
+.project
+*.launch
+nbproject/
+nb-configuration.xml
+*.swp
+*~
+
+# Logs and temp
+*.log
+*.tmp
