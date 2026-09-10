@@ -200,7 +200,7 @@ class EmployeeTest {
         assertThrows(IllegalArgumentException.class, () -> new Employee("Vishant", 101));
     }
 
-    //Accessor and summary tests
+    //Accessor and summary method tests
 
     @Test
     @DisplayName("getName method returns the trimmed name")
